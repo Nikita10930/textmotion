@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TextMotion — Register</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Text<span>Motion</span></h1>
+      </div>
+      <p class="auth-tagline">Turn your words into animated video</p>
+
+      <form id="registerForm">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="e.g. Nikita" required />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="At least 4 characters" required />
+        </div>
+        <button type="submit" class="btn primary" id="submitBtn">Create Account</button>
+      </form>
+      <p id="msg" class="auth-msg"></p>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+
+<script>
+const form = document.getElementById("registerForm");
+const msg = document.getElementById("msg");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.textContent = "";
+  msg.className = "auth-msg";
+  submitBtn.disabled = true;
+
+  const payload = {
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  };
+
+  try {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      msg.textContent = data.error || "Registration failed.";
+      msg.className = "auth-msg error";
+      submitBtn.disabled = false;
+      return;
+    }
+
+    msg.textContent = "Account created! Redirecting to login...";
+    msg.className = "auth-msg success";
+    setTimeout(() => { window.location.href = "login.html"; }, 1200);
+  } catch (err) {
+    msg.textContent = "Could not reach the server. Is it running?";
+    msg.className = "auth-msg error";
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

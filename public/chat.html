@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TextMotion — Chat</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Text<span>Motion</span></h1>
+    </div>
+    <div class="user-chip">
+      <span id="userName"></span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main class="chat-wrap" id="chatWrap">
+    <p class="empty-hint" id="emptyHint">
+      Type a sentence like <b>"I am walking in the garden"</b> and I'll turn it into a short animated sticker for you.
+    </p>
+  </main>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <textarea id="textInput" placeholder="Describe a scene... e.g. I am dancing at the beach" maxlength="200"></textarea>
+      <button id="sendBtn">Generate</button>
+    </div>
+  </div>
+
+  <canvas id="workCanvas" class="hidden-canvas" width="300" height="300"></canvas>
+
+  <script type="module" src="scene-engine.js"></script>
+  <script type="module" src="chat.js"></script>
+</body>
+</html>
